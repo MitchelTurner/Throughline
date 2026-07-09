@@ -71,6 +71,7 @@ Override on Throughline → **Variables**:
 | `SCRAPE_SCHEDULE_HOUR` | `6` | Hour to run (24h clock, local timezone) |
 | `SCRAPE_SCHEDULE_MINUTE` | `0` | Minute to run |
 | `SCRAPE_TIMEZONE` | `America/Sitka` | Ketchikan local time |
+| `SCRAPE_RECENT_HOURS` | `48` | Rolling window of article ages the daily scrape ingests |
 
 Check schedule: `GET /health` or `GET /api/v1/setup` → `scrape_schedule`.
 

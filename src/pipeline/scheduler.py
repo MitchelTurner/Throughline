@@ -26,8 +26,8 @@ def _run_scheduled_scrape() -> None:
     if not settings.database_is_configured():
         logger.warning("Skipping scheduled scrape — database not configured")
         return
-    result = start_background_scrape(today_only=True)
-    logger.info("Scheduled scrape triggered (today's articles only): %s", result)
+    result = start_background_scrape(recent_only=True)
+    logger.info("Scheduled scrape triggered (recent articles only): %s", result)
 
 
 def start_scheduler() -> BackgroundScheduler | None:
@@ -57,10 +57,11 @@ def start_scheduler() -> BackgroundScheduler | None:
     )
     _scheduler.start()
     logger.info(
-        "Daily scrape scheduled at %02d:%02d %s (today's articles only)",
+        "Daily scrape scheduled at %02d:%02d %s (articles from the last %dh)",
         settings.scrape_schedule_hour,
         settings.scrape_schedule_minute,
         settings.scrape_timezone,
+        settings.scrape_recent_hours,
     )
     return _scheduler
 

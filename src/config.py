@@ -42,6 +42,10 @@ class Settings(BaseSettings):
     scrape_schedule_hour: int = 6
     scrape_schedule_minute: int = 0
     scrape_timezone: str = "America/Sitka"
+    # Scheduled scrapes only ingest articles published within this rolling window.
+    # A calendar-day check would miss the previous evening's news when the cron
+    # runs early in the morning, so use a window that spans at least a full day.
+    scrape_recent_hours: int = 48
     user_agent: str = "ThroughlineBot/1.0 (Newspaper Intelligence Scraper)"
     crm_webhook_url: str = ""
     crm_webhook_secret: str = ""

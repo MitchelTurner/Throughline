@@ -255,6 +255,7 @@ python -m src.main serve       # Start API server
 | `SCRAPE_SCHEDULE_ENABLED` | `true` | Daily auto-scrape in API process |
 | `SCRAPE_SCHEDULE_HOUR` | `6` | Hour to run (24h, local timezone) |
 | `SCRAPE_TIMEZONE` | `America/Sitka` | Timezone for scheduled scrape |
+| `SCRAPE_RECENT_HOURS` | `48` | Scheduled scrapes only ingest articles published within this rolling window |
 | `SCRAPE_INTERVAL_HOURS` | `24` | Legacy interval for docker worker |
 | `CRM_WEBHOOK_URL` | — | Optional webhook for push notifications |
 | `CRM_WEBHOOK_SECRET` | — | HMAC secret for webhook verification |

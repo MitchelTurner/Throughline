@@ -2,6 +2,16 @@
 
 All notable changes to Throughline are documented here.
 
+## [Unreleased]
+
+### Fixed
+
+- Scheduled (cron) scrapes no longer ingest zero articles. The daily run used a
+  strict "published on today's calendar date" filter, so a 6:00 AM Alaska-time
+  scrape dropped the previous day's articles and only the manual "Run scrape"
+  button pulled anything. Scheduled runs now use a rolling recency window
+  (`SCRAPE_RECENT_HOURS`, default 48h) instead.
+
 ## [1.1.0] — 2026-06-27
 
 ### Changed

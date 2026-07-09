@@ -58,10 +58,11 @@ def scheduler():
         id="daily_scrape",
     )
     logger.info(
-        "Scheduler started — daily scrape at %02d:%02d %s (today's articles only)",
+        "Scheduler started — daily scrape at %02d:%02d %s (articles from the last %dh)",
         settings.scrape_schedule_hour,
         settings.scrape_schedule_minute,
         settings.scrape_timezone,
+        settings.scrape_recent_hours,
     )
     sched.start()
 

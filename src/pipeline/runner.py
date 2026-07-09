@@ -8,7 +8,7 @@ from src.ai.summarizer import summarize_article
 from src.config import settings
 from src.crm.webhook import notify_crm
 from src.database import contacts, crud
-from src.pipeline.filters import is_published_today
+from src.pipeline.filters import is_recent
 from src.scraper import get_all_scrapers, load_scraper_config
 
 logger = logging.getLogger(__name__)
@@ -22,18 +22,19 @@ def _save_people(db: Session, article_id: int, people: list[dict]) -> int:
     return added
 
 
-def run_pipeline(db: Session, *, today_only: bool = False) -> dict:
+def run_pipeline(db: Session, *, recent_only: bool = False) -> dict:
     """Run the full scrape → extract → summarize → store pipeline."""
     scrapers = get_all_scrapers()
     scraper_config = load_scraper_config()
     max_articles = scraper_config.get("max_articles_per_source", 20)
+    recent_hours = settings.scrape_recent_hours
 
     totals = {
         "sources": 0,
         "found": 0,
         "new": 0,
         "duplicates": 0,
-        "skipped_not_today": 0,
+        "skipped_old": 0,
         "people": 0,
         "errors": [],
     }
@@ -48,14 +49,14 @@ def run_pipeline(db: Session, *, today_only: bool = False) -> dict:
 
         try:
             articles = scraper.scrape()
-            if today_only:
+            if recent_only:
                 before = len(articles)
                 articles = [
                     article
                     for article in articles
-                    if is_published_today(article.published_at, settings.scrape_timezone)
+                    if is_recent(article.published_at, settings.scrape_timezone, recent_hours)
                 ]
-                totals["skipped_not_today"] += before - len(articles)
+                totals["skipped_old"] += before - len(articles)
             articles = articles[:max_articles]
             found = len(articles)
 

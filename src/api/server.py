@@ -173,7 +173,7 @@ class PipelineResult(BaseModel):
     found: int
     new: int
     duplicates: int = 0
-    skipped_not_today: int = 0
+    skipped_old: int = 0
     people: int
     errors: list[dict]
 
