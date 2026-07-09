@@ -15,6 +15,12 @@ function confidenceLabel(score: number) {
   return "Low";
 }
 
+function confidenceTone(score: number) {
+  if (score >= 0.9) return "high";
+  if (score >= 0.75) return "medium";
+  return "low";
+}
+
 interface Props {
   person: Person;
   onClick?: () => void;
@@ -55,7 +61,7 @@ export function PersonCard({ person, onClick, compact, selectable, selected, onS
         )}
         <div className="person-meta">
           <span className={`badge badge--${person.review_status}`}>{person.review_status}</span>
-          <span className="badge badge--confidence">
+          <span className={`badge badge--conf-${confidenceTone(person.confidence)}`}>
             {confidenceLabel(person.confidence)} · {Math.round(person.confidence * 100)}%
           </span>
           {articleCount > 1 && <span className="badge">{articleCount} articles</span>}

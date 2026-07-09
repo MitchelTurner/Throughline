@@ -273,10 +273,10 @@ export default function App() {
     <div className="app">
       <header className="header">
         <div className="header-brand">
-          <div className="logo">Throughline</div>
+          <div className="logo">TL</div>
           <div>
-            <h1>Ketchikan Daily News CRM</h1>
-            <p className="header-sub">Local news to CRM pipeline</p>
+            <h1>Throughline</h1>
+            <p className="header-sub">Ketchikan Daily News · Local news → CRM</p>
           </div>
         </div>
         <div className="header-actions">
